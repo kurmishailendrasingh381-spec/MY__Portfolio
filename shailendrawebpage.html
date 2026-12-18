@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shailendra Singh | Aspiring Data Analyst, Python &amp; AI/ML</title>
+<meta name="description" content="Portfolio of Shailendra Singh, an aspiring data analyst learning Python, SQL, statistics, machine learning and generative AI through hands-on projects.">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233B82F6'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ========== 1. CSS VARIABLES ========== */
+:root{
+  --bg:#0B1120;--bg-2:#111827;--accent:#3B82F6;--accent-2:#8B5CF6;
+  --text:#F9FAFB;--muted:#9CA3AF;--border:rgba(255,255,255,.08);
+  --grad:linear-gradient(135deg,var(--accent),var(--accent-2));
+  --sans:"Inter","Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --pad:20px;--sec:64px;
+}
+@media(min-width:640px){:root{--pad:32px;--sec:80px}}
+@media(min-width:900px){:root{--pad:48px;--sec:120px}}
+
+/* ========== 2. BASE ========== */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.lbl{font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ========== 3. LAYOUT ========== */
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+.sec{padding-block:var(--sec);border-top:1px solid var(--border)}
+.sec-h{margin-bottom:clamp(28px,5vw,56px);max-width:640px}
+.sec-h h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-top:12px}
+.sec-h p{color:var(--muted);margin-top:14px}
+.grid{display:grid;gap:16px}
+@media(min-width:640px){.grid{gap:20px}}
+
+/* ========== 4. COMPONENTS ========== */
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;
+  font:500 .95rem var(--sans);text-decoration:none;color:var(--text);background:transparent;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.btn svg{width:16px;height:16px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-solid{background:var(--text);color:#0B1120;border-color:var(--text);font-weight:600}
+.btn-solid:hover{background:var(--grad);color:#fff;border-color:transparent}
+.btn-ghost:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.05)}
+.btn.disabled,.btn[aria-disabled=true]{border-style:dashed;color:var(--muted);cursor:not-allowed;background:none}
+.btn.disabled:hover,.btn[aria-disabled=true]:hover{border-color:var(--border);background:none}
+/* Cards */
+.card{background:var(--bg-2);border:1px solid var(--border);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s,box-shadow .25s}
+@media(min-width:640px){.card{padding:32px}}
+.lift:hover{transform:translateY(-4px);border-color:rgba(99,102,241,.55);box-shadow:0 0 0 1px rgba(59,130,246,.2),0 16px 44px -14px rgba(139,92,246,.4)}
+/* Chips */
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;font:500 .7rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#D1D5DB;background:rgba(255,255,255,.03)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+/* Reveal on scroll */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* Navbar */
+.hdr{position:sticky;top:0;z-index:50;padding:12px var(--pad) 0}
+.nav{max-width:1200px;margin-inline:auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 10px 0 18px;
+  border:1px solid var(--border);border-radius:16px;background:rgba(17,24,39,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center}
+.logo svg{width:14px;height:14px}
+.links{display:none;gap:28px;list-style:none;padding:0}
+.links a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .2s}
+.links a:hover{color:var(--text)}
+.nav-r{display:none;gap:10px}
+.nav-r .btn{min-height:40px;padding:0 16px;font-size:.88rem}
+.burger{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.burger svg{width:20px;height:20px}
+.menu{position:absolute;left:var(--pad);right:var(--pad);top:76px;max-width:1200px;margin-inline:auto;padding:12px;border:1px solid var(--border);border-radius:16px;
+  background:rgba(17,24,39,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;gap:4px}
+.menu[hidden]{display:none}
+.menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;text-decoration:none}
+.menu a:hover{background:rgba(255,255,255,.05)}
+.menu .btn-solid{justify-content:center;margin-top:6px}
+@media(min-width:900px){.links,.nav-r{display:flex}.burger,.menu{display:none!important}.nav{padding-right:12px}}
+
+/* ========== 5. SECTIONS ========== */
+/* Hero */
+.hero{position:relative}
+.pin{position:relative;padding:36px 0 56px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;right:-25%;bottom:-25%;width:90vw;height:90vw;max-width:900px;max-height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.38),rgba(139,92,246,.22) 45%,transparent 70%);filter:blur(60px)}
+.hero-bg::after{content:"";position:absolute;inset:0;--g:rgba(255,255,255,.04);
+  background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%)}
+.hero-grid{position:relative;display:grid;gap:40px;align-items:center;height:100%}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px 2px var(--accent)}
+h1{font-size:clamp(2.2rem,9vw,3.75rem);letter-spacing:-.04em;line-height:1;font-weight:700}
+h1 span{display:block}
+h1 .l2{color:var(--muted)}
+.hero p.lead{max-width:46ch;margin-top:24px;color:var(--muted);font-size:clamp(1rem,2.2vw,1.125rem)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cta .btn{min-height:48px;flex:1 1 170px}
+.stage{position:relative;height:400px;perspective:1200px;width:100%}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.feed{position:absolute;left:50%;top:0;bottom:46px;width:190px;margin-left:-95px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+.tape{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:8px;padding:14px;background:linear-gradient(180deg,#151e31,var(--bg-2));
+  border:1px solid rgba(255,255,255,.12);border-radius:10px;will-change:transform}
+.tr{display:grid;grid-template-columns:.7fr 1.2fr 1.4fr;gap:8px;align-items:center;font:400 9px/1.6 var(--mono);color:#9CA3AF;padding-bottom:6px;border-bottom:1px dashed rgba(255,255,255,.1)}
+.tr u{display:block;height:5px;border-radius:3px;background:var(--grad);opacity:.7}
+.th{color:#E5E7EB;font-weight:500;border-bottom:1px solid rgba(255,255,255,.25)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:48px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.bars i{flex:1;background:linear-gradient(180deg,var(--accent),rgba(59,130,246,.2));border-radius:2px 2px 0 0}
+.code{height:26px;border-radius:2px;background:repeating-linear-gradient(90deg,#9CA3AF 0 2px,transparent 2px 4px,#9CA3AF 4px 5px,transparent 5px 9px,#9CA3AF 9px 12px,transparent 12px 14px);opacity:.55}
+.roller{position:absolute;left:50%;bottom:10px;width:250px;height:44px;margin-left:-125px;border-radius:22px;overflow:hidden;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.16) 0 3px,transparent 3px 12px) 0 var(--spin,0)/100% 12px,
+  linear-gradient(180deg,#4b5563,#e5e7eb 20%,#6b7280 52%,#1f2937);box-shadow:0 18px 34px -8px rgba(0,0,0,.7),0 0 40px -6px rgba(59,130,246,.35)}
+.fchip{position:absolute;opacity:0;transform:translate3d(0,16px,60px);white-space:nowrap;background:rgba(17,24,39,.92)}
+.fchip i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.prog{display:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);gap:7px}
+.prog i{display:block;width:10px;height:2px;border-radius:2px;background:rgba(255,255,255,.2);transition:all .25s}
+.prog i.on{width:20px;background:var(--grad)}
+@media(min-width:640px){.stage{height:480px}.feed{width:230px;margin-left:-115px}.roller{width:290px;margin-left:-145px}}
+@media(min-width:900px){
+  .hero{height:220vh}
+  .pin{position:sticky;top:0;height:100vh;padding:84px 0 0}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:24px}
+  h1{font-size:clamp(3rem,5.2vw,4.3rem)}
+  .stage{height:min(72vh,640px)}
+  .prog{display:grid}
+}
+
+/* About */
+.two{display:grid;gap:32px}
+@media(min-width:900px){.two{grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}}
+.bio p{color:var(--muted);margin-top:18px;max-width:62ch}
+.bio p:first-child{margin-top:0;color:var(--text)}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:700;font-size:1.25rem;letter-spacing:-.02em;box-shadow:0 0 30px -4px rgba(139,92,246,.6)}
+.who{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.who b{display:block;font-size:1.1rem;letter-spacing:-.02em}
+dl.facts{display:grid;gap:18px;margin-top:20px}
+dl.facts dt{margin-bottom:8px}
+dl.facts dd{margin:0;color:#E5E7EB;font-size:.95rem}
+
+/* Skills */
+.skills{grid-template-columns:1fr}
+.ico{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:rgba(59,130,246,.08);display:grid;place-items:center;margin-bottom:20px}
+.ico svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.skills h3,.projects h3{font-size:1.25rem}
+.skills p{color:var(--muted);margin-top:10px;font-size:.95rem}
+.lvl{margin-top:22px}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+.segs i{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.segs i::after{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.segs i.on::after{transform:none}
+.scale{margin-top:16px}
+@media(min-width:640px){.skills{grid-template-columns:1fr 1fr}.skills .card:last-child{grid-column:span 2}}
+@media(min-width:900px){.skills{grid-template-columns:repeat(6,1fr)}.skills .card{grid-column:span 2}.skills .card:nth-child(n+4){grid-column:span 3}}
+
+/* Projects */
+.projects{grid-template-columns:1fr}
+.projects .card{display:flex;flex-direction:column;gap:16px}
+.badge{align-self:flex-start;padding:5px 10px;border:1px dashed rgba(167,139,250,.55);border-radius:8px;font:500 .66rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C4B5FD}
+.projects p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.projects .lbl{color:#D1D5DB}
+.plink{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:18px;border-top:1px solid var(--border);text-decoration:none;font-weight:500;font-size:.95rem}
+.plink .soon{font:400 .72rem var(--mono);color:var(--muted);border:1px dashed var(--border);border-radius:6px;padding:3px 8px}
+.plink[data-placeholder]{color:var(--muted);cursor:not-allowed}
+@media(min-width:900px){.projects{grid-template-columns:repeat(3,1fr)}}
+
+/* Testimonials */
+.empty{border-style:dashed;border-color:rgba(255,255,255,.16);text-align:center;display:grid;justify-items:center;gap:14px;padding:44px 24px}
+.empty svg{width:32px;height:32px;stroke:var(--muted);fill:none;stroke-width:1.5}
+.empty p{max-width:52ch;color:var(--muted)}
+
+/* Interests */
+.pills{display:flex;flex-wrap:wrap;gap:12px}
+.pill{padding:12px 18px;border:1px solid var(--border);border-radius:999px;background:var(--bg-2);color:#E5E7EB;font-size:.95rem;transition:border-color .2s,transform .2s}
+.pill:hover{border-color:rgba(99,102,241,.55);transform:translateY(-2px)}
+
+/* Contact */
+.contact{position:relative;overflow:hidden;text-align:center}
+.contact::before{content:"";position:absolute;left:50%;bottom:-40%;width:min(900px,120vw);height:600px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.28),rgba(139,92,246,.16) 50%,transparent 70%);filter:blur(50px);pointer-events:none}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(2.4rem,8vw,5rem);letter-spacing:-.04em;line-height:1}
+.contact p.sub{color:var(--muted);margin:20px auto 0;max-width:46ch}
+.mail{display:inline-block;margin-top:32px;font-size:clamp(1.05rem,3.8vw,1.75rem);font-weight:500;letter-spacing:-.02em;word-break:break-all;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);transition:border-color .2s}
+.mail:hover{border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:24px}
+.copied{min-height:1.4em;margin-top:10px;font:500 .8rem var(--mono);color:#86EFAC}
+.socials{margin-top:36px}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:48px 0 40px}
+.foot{display:grid;gap:28px}
+.foot p{color:var(--muted);font-size:.92rem;max-width:40ch;margin-top:8px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot nav a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--text)}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+@media(min-width:900px){.foot{grid-template-columns:1.2fr 1fr;align-items:start}.foot nav{justify-content:flex-end}}
+
+/* ========== 6. REDUCED MOTION ========== */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+  .hero{height:auto}.pin{position:relative;height:auto;padding:84px 0 56px}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ========== NAVBAR ========== -->
+<header class="hdr">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Shailendra Singh, back to top">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 3h10M2 7h7M2 11h10"/></svg></span>
+      Shailendra Singh
+    </a>
+    <ul class="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn btn-ghost" data-link="github" aria-disabled="true" title="[Add GitHub Profile]">GitHub</a>
+      <a class="btn btn-solid" href="#contact">Contact me</a>
+    </div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+  </nav>
+  <div class="menu" id="menu" hidden>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a data-link="github" aria-disabled="true" title="[Add GitHub Profile]">GitHub</a>
+    <a class="btn btn-solid" href="#contact">Contact me</a>
+  </div>
+</header>
+
+<main>
+<!-- ========== HERO ========== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="pin">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow lbl"><span class="dot" aria-hidden="true"></span>Aspiring Data Analyst · Python · AI/ML</p>
+        <h1 id="hero-title"><span>Learning today.</span><span class="l2">Building tomorrow.</span></h1>
+        <p class="lead">I’m an enthusiastic learner exploring the world of data analytics and artificial intelligence, building practical projects and developing skills to solve real-world problems through data.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#projects">View projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+          <a class="btn btn-ghost" href="#about">Read my story</a>
+        </div>
+      </div>
+
+      <!-- Scroll-driven 3D data tape (decorative, generic sample content) -->
+      <div class="stage" aria-hidden="true">
+        <div class="rig">
+          <div class="feed"><div class="tape"></div></div>
+          <div class="roller"></div>
+          <span class="chip fchip" data-at=".12" style="--c:#3B82F6;left:0;top:20%"><i></i>Python · Pandas</span>
+          <span class="chip fchip" data-at=".32" style="--c:#8B5CF6;right:0;top:36%"><i></i>SQL · Joins</span>
+          <span class="chip fchip" data-at=".52" style="--c:#22D3EE;left:2%;top:56%"><i></i>EDA · Insights</span>
+          <span class="chip fchip" data-at=".72" style="--c:#F472B6;right:2%;top:72%"><i></i>ML · Model eval</span>
+        </div>
+      </div>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap two">
+    <div class="rv">
+      <div class="sec-h"><span class="lbl">About</span><h2 id="about-h">Learning by building.</h2></div>
+      <div class="bio">
+        <p>Hi! I’m Shailendra Singh, an aspiring Data Analyst with a strong interest in technology, programming, and artificial intelligence.</p>
+        <p>I’m currently building my technical foundation in Python, SQL, Statistics, Data Analytics, and Machine Learning. I believe the best way to learn technology is by applying it, which is why I’m continuously working on hands-on projects and experimenting with real-world datasets.</p>
+        <p>Although I’m at the beginning of my professional journey, I’m passionate about learning, solving problems, and turning theoretical knowledge into practical solutions. My goal is to grow into a skilled data professional who can create meaningful impact through data-driven thinking.</p>
+      </div>
+    </div>
+    <aside class="card rv" aria-label="Profile summary">
+      <div class="who"><div class="avatar" aria-hidden="true">SS</div><div><b>Shailendra Singh</b><span class="lbl">Based on my current learning path</span></div></div>
+      <dl class="facts">
+        <div><dt class="lbl">Role</dt><dd>Aspiring Data Analyst | Python &amp; AI/ML Enthusiast</dd></div>
+        <div><dt class="lbl">Focus areas</dt><dd class="chips"><span class="chip">Data analytics</span><span class="chip">Python</span><span class="chip">AI / ML</span></dd></div>
+        <div><dt class="lbl">Currently learning</dt><dd class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Statistics</span><span class="chip">Data analytics</span><span class="chip">Machine learning</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section class="sec" id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="lbl">Skills</span><h2 id="skills-h">Areas of interest</h2>
+      <p>What I’m learning and building practical capability in. Levels are honest self-assessments (Exploring, Learning, Practicing, Building), not percentages.</p></div>
+    <div class="grid skills">
+      <!-- Change data-level (1 Exploring, 2 Learning, 3 Practicing, 4 Building) as you grow. -->
+      <article class="card lift rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-label="Bar chart icon" role="img"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Data Analytics</h3><p>Exploring datasets, identifying patterns, performing exploratory data analysis, and communicating insights.</p>
+        <div class="lvl" data-level="2" data-name="Learning"></div>
+      </article>
+      <article class="card lift rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-label="Code icon" role="img"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Python Programming</h3><p>Learning Python fundamentals, data structures, Pandas, NumPy, and data visualization.</p>
+        <div class="lvl" data-level="3" data-name="Practicing"></div>
+      </article>
+      <article class="card lift rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-label="Database icon" role="img"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3>SQL &amp; Database Management</h3><p>Practicing SQL queries, joins, aggregations, subqueries, and database operations.</p>
+        <div class="lvl" data-level="3" data-name="Practicing"></div>
+      </article>
+      <article class="card lift rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-label="Network icon" role="img"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6l3.5 5M7 18l3.5-5M14 12h3"/></svg></div>
+        <h3>Machine Learning</h3><p>Exploring supervised and unsupervised learning, model building, and evaluation.</p>
+        <div class="lvl" data-level="2" data-name="Learning"></div>
+      </article>
+      <article class="card lift rv">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-label="Sparkle icon" role="img"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+        <h3>Generative AI</h3><p>Learning about large language models, prompt engineering, and AI-powered applications.</p>
+        <div class="lvl" data-level="2" data-name="Learning"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section class="sec" id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="lbl">Projects</span><h2 id="proj-h">Projects &amp; learning portfolio</h2>
+      <p>Beginner-level sample projects. I’ll replace them with projects I actually complete.</p></div>
+    <div class="grid projects">
+
+      <!-- PROJECT 1: paste your real GitHub URL into the href below, then delete the data-placeholder attribute and the "Link coming soon" span. -->
+      <article class="card lift rv">
+        <span class="badge">Sample project: replace with your own</span>
+        <h3>Exploratory Data Analysis: Sales Dataset</h3>
+        <div><span class="lbl">What I did</span><p>Used Python, Pandas, and Matplotlib to explore a sample sales dataset, identify trends, and understand customer purchasing patterns.</p></div>
+        <div><span class="lbl">Key learning</span><div class="chips" style="margin-top:10px"><span class="chip">Data cleaning</span><span class="chip">Exploratory analysis</span><span class="chip">Data visualization</span><span class="chip">Extracting insights</span></div></div>
+        <a class="plink" href="#" data-placeholder aria-disabled="true">View Project on GitHub <span class="soon">Link coming soon</span></a>
+      </article>
+
+      <!-- PROJECT 2: paste your real GitHub URL into the href below, then delete the data-placeholder attribute and the "Link coming soon" span. -->
+      <article class="card lift rv">
+        <span class="badge">Sample project: replace with your own</span>
+        <h3>SQL Business Insights Project</h3>
+        <div><span class="lbl">What I did</span><p>Practiced SQL queries on a sample business database to analyze revenue, customer activity, and product performance.</p></div>
+        <div><span class="lbl">Key learning</span><div class="chips" style="margin-top:10px"><span class="chip">SQL joins</span><span class="chip">GROUP BY</span><span class="chip">Aggregate functions</span><span class="chip">Subqueries</span><span class="chip">Analytical thinking</span></div></div>
+        <a class="plink" href="#" data-placeholder aria-disabled="true">View Project on GitHub <span class="soon">Link coming soon</span></a>
+      </article>
+
+      <!-- PROJECT 3: paste your real GitHub URL into the href below, then delete the data-placeholder attribute and the "Link coming soon" span. -->
+      <article class="card lift rv">
+        <span class="badge">Sample project: replace with your own</span>
+        <h3>Student Performance Prediction</h3>
+        <div><span class="lbl">What I did</span><p>Built a beginner-level machine learning project to explore how different factors influence student performance using a sample dataset.</p></div>
+        <div><span class="lbl">Key learning</span><div class="chips" style="margin-top:10px"><span class="chip">Data preprocessing</span><span class="chip">Feature selection</span><span class="chip">Model training</span><span class="chip">Model evaluation</span></div></div>
+        <a class="plink" href="#" data-placeholder aria-disabled="true">View Project on GitHub <span class="soon">Link coming soon</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="sec" id="testimonials" aria-labelledby="test-h">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="lbl">Testimonials</span><h2 id="test-h">Kind words</h2></div>
+    <div class="card empty rv">
+      <svg viewBox="0 0 32 32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h20v14H15l-6 5v-5H6z"/></svg>
+      <p>Testimonials will appear here once I receive genuine feedback from mentors, collaborators or project partners.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INTERESTS ========== -->
+<section class="sec" id="interests" aria-labelledby="int-h">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="lbl">Interests</span><h2 id="int-h">Personal interests</h2></div>
+    <ul class="pills rv" style="list-style:none;padding:0">
+      <li class="pill">Exploring new technologies and tools</li>
+      <li class="pill">Solving analytical and logical problems</li>
+      <li class="pill">Building small projects to strengthen practical knowledge</li>
+      <li class="pill">Learning about artificial intelligence and emerging technologies</li>
+      <li class="pill">Sharing my learning journey with the tech community</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap rv">
+    <span class="lbl">Contact</span>
+    <h2 id="contact-h" style="margin-top:16px">Let’s connect.</h2>
+    <p class="sub">Feedback, mentorship, or ideas for a project? Send me an email.</p>
+    <a class="mail" id="mail" href="mailto:kurmishailendrasingh381@gmail.com">kurmishailendrasingh381@gmail.com</a>
+    <div class="row">
+      <button class="btn btn-ghost" id="copy" type="button">Copy email</button>
+    </div>
+    <div class="copied" id="copied" role="status" aria-live="polite"></div>
+    <!-- Social buttons activate automatically when you fill in LINKS at the top of the script. -->
+    <div class="row socials">
+      <a class="btn disabled" data-link="linkedin" data-label="LinkedIn" aria-disabled="true">[Add LinkedIn Profile]</a>
+      <a class="btn disabled" data-link="github" data-label="GitHub" aria-disabled="true">[Add GitHub Profile]</a>
+      <a class="btn disabled" data-link="instagram" data-label="Instagram" aria-disabled="true">[Add Instagram Profile]</a>
+      <a class="btn disabled" data-link="portfolio" data-label="Portfolio" aria-disabled="true">[Add Portfolio URL]</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b>Shailendra Singh</b><p>Learning Today. Building Tomorrow. Exploring the World of Data &amp; AI.</p></div>
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="copy"><span>© 2026 Shailendra Singh</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+/* ========== JS 1. CONFIG: paste your URLs once, buttons activate automatically ========== */
+const LINKS = { linkedin: "https://www.linkedin.com/in/shailendra-singh-340736295/", github: "https://github.com/kurmishailendrasingh381-spec", instagram: "https://www.instagram.com/09.2k5n.pvt?cnvx=MTB3dnlvZ3l6cjh0aA==", portfolio: "" };
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ========== JS 2. LINKS + NAV ========== */
+$$('[data-link]').forEach(el => {
+  const url = LINKS[el.dataset.link];
+  if (!url) return;
+  el.href = url; el.target = '_blank'; el.rel = 'noopener noreferrer';
+  el.removeAttribute('aria-disabled'); el.removeAttribute('title'); el.classList.remove('disabled');
+  if (el.dataset.label) el.textContent = el.dataset.label;
+});
+$$('a[data-placeholder]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+const burger = $('#burger'), menu = $('#menu');
+function setMenu(open) {
+  menu.hidden = !open;
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+burger.addEventListener('click', () => setMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+matchMedia('(min-width:900px)').addEventListener('change', () => setMenu(false));
+
+/* ========== JS 3. HERO SCROLL ANIMATION (3D data tape) ========== */
+const hero = $('.hero'), stage = $('.stage'), rig = $('.rig'), feed = $('.feed'), tape = $('.tape'), roller = $('.roller');
+const chips = $$('.fchip'), prog = $('#prog');
+
+// Build decorative tape rows (generic sample content, no real data)
+let rows = '';
+for (let i = 0; i < 26; i++) {
+  const t = i % 6;
+  if (t === 0) rows += '<div class="tr th"><span>id</span><span>category</span><span>value</span></div>';
+  else if (t === 3) rows += '<div class="bars">' + Array.from({length: 9}, (_, j) => `<i style="height:${18 + ((i * 37 + j * 53) % 64)}%"></i>`).join('') + '</div>';
+  else if (t === 5) rows += '<div class="code"></div>';
+  else rows += `<div class="tr"><span>${String(i).padStart(3, '0')}</span><span>cat_${'abcd'[i % 4]}</span><u style="width:${30 + ((i * 29) % 60)}%"></u></div>`;
+}
+tape.innerHTML = rows;
+prog.innerHTML = '<i></i>'.repeat(14);
+const dashes = $$('i', prog);
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+let target = 0, cur = 0, running = false, maxUp = 0;
+
+function render(p) {
+  const k = matchMedia('(min-width:900px)').matches ? 1 : 0.55; // calmer transforms on small screens
+  rig.style.transform = `translateY(${lerp(30, -10, p)}px) rotateX(${lerp(50, 16, p) * k}deg) rotateY(${lerp(-26, -12, p) * k}deg) rotateZ(${lerp(9, -3, p) * k}deg)`;
+  tape.style.transform = `translateY(${lerp(-maxUp, 0, p)}px)`;
+  roller.style.setProperty('--spin', (p * 900) + 'px');
+  chips.forEach(c => {
+    const o = clamp((p - parseFloat(c.dataset.at)) / 0.14);
+    c.style.opacity = o;
+    c.style.transform = `translate3d(0,${(1 - o) * 16}px,60px)`;
+  });
+  const n = Math.round(p * dashes.length);
+  dashes.forEach((d, i) => d.classList.toggle('on', i < n));
+}
+function measure() {
+  maxUp = Math.max(0, tape.offsetHeight - feed.offsetHeight);
+  const vh = innerHeight;
+  if (matchMedia('(min-width:900px)').matches) {
+    const r = hero.getBoundingClientRect();
+    target = clamp(-r.top / (r.height - vh));
+  } else {
+    const s = stage.getBoundingClientRect();
+    target = clamp((vh - s.top) / (vh + s.height));
+  }
+}
+function tick() {
+  cur += (target - cur) * 0.12;                 // easing
+  if (Math.abs(target - cur) < 0.0005) cur = target;
+  render(cur);
+  running = cur !== target;
+  if (running) requestAnimationFrame(tick);
+}
+function onScroll() { measure(); if (!running) { running = true; requestAnimationFrame(tick); } }
+
+if (reduce) {
+  measure(); render(0.6); chips.forEach(c => { c.style.opacity = 1; c.style.transform = 'translate3d(0,0,60px)'; });
+} else {
+  measure(); cur = target; render(cur);
+  addEventListener('scroll', onScroll, {passive: true});
+  addEventListener('resize', onScroll, {passive: true});
+}
+
+/* ========== JS 4. REVEAL ON SCROLL + SKILL LEVELS ========== */
+const LEVELS = ['Exploring', 'Learning', 'Practicing', 'Building'];
+$$('.lvl').forEach(el => {
+  const n = +el.dataset.level;
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', `Level: ${LEVELS[n - 1]} (${n} of 4)`);
+  el.innerHTML = '<div class="segs"><i></i><i></i><i></i><i></i></div><span class="lbl">' + LEVELS[n - 1] + '</span>';
+});
+function fillLevel(card) {
+  $$('.lvl', card).forEach(el => $$('i', el).forEach((s, i) => {
+    if (i < +el.dataset.level) { s.style.transitionDelay = (0.25 + i * 0.15) + 's'; s.classList.add('on'); }
+  }));
+}
+if (reduce || !('IntersectionObserver' in window)) {
+  $$('.rv').forEach(e => e.classList.add('in')); $$('.rv').forEach(fillLevel);
+} else {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); fillLevel(e.target); io.unobserve(e.target); }
+  }), {threshold: 0.15});
+  $$('.rv').forEach(e => io.observe(e));
+}
+
+/* ========== JS 5. COPY EMAIL ========== */
+const copyBtn = $('#copy'), note = $('#copied');
+copyBtn.addEventListener('click', async () => {
+  const email = $('#mail').textContent.trim();
+  let ok = false;
+  try { await navigator.clipboard.writeText(email); ok = true; }
+  catch (e) {
+    const t = document.createElement('textarea');
+    t.value = email; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    t.remove();
+  }
+  note.textContent = ok ? 'Copied!' : 'Could not copy. Please select the email above.';
+  setTimeout(() => { note.textContent = ''; }, 2200);
+});
+</script>
+</body>
+</html>
